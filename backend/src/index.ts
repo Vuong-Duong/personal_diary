@@ -57,12 +57,12 @@ app.use((req, res) => {
 });
 
 //    START SERVER
-const port = process.env.PORT || 8000;
+const port = Number(process.env.PORT) || 8000;
 
 const startServer = async () => {
   console.log("Starting server...");
   await connectDB();
-  server.listen(port, () => {
+  server.listen(port, "0.0.0.0", () => {
     console.log(`Server running at http://localhost:${port}`);
   });
 };
