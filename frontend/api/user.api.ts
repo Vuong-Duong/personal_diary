@@ -29,9 +29,9 @@ export const getProfile = async (): Promise<User> => {
 };
 
 export const getAllUsers = async (): Promise<User[]> => {
-  const users = await fetchWithAuth(API_ENDPOINTS.USER.GET_ALL);
+  const users = (await fetchWithAuth(API_ENDPOINTS.USER.GET_ALL)) as User[];
   // Chỉ hiển thị user thường, không hiển thị admin
-  return users.filter((user) => user.role !== "admin");
+  return users.filter((user: User) => user.role !== "admin");
 };
 
 export const getUserById = async (id: string): Promise<User> => {

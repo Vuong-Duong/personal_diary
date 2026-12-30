@@ -1,7 +1,9 @@
-export const API_URL = "http://localhost:8000/api";
-export const AUTH_URL = "http://localhost:8000/api/auth";
-
-// export const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+export const API_URL = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api"
+).replace(/\/$/, "");
+export const AUTH_URL = (
+  process.env.NEXT_PUBLIC_AUTH_BASE_URL || "http://localhost:8000/api/auth"
+).replace(/\/$/, "");
 
 // API Endpoints
 export const API_ENDPOINTS = {

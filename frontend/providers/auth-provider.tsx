@@ -97,6 +97,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setAccessTokenState(response.access_token);
         return response.access_token;
       }
+      return null;
     } catch (error) {
       console.error("Failed to refresh access token", error);
       clearAccessToken();
