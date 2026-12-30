@@ -166,7 +166,11 @@ export async function fetchWithoutAuth(url: string, options: RequestInit = {}) {
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.message || "Something went wrong");
+    const error = Object.assign(
+      new Error(data.message || "Something went wrong"),
+      { status: response.status },
+    );
+    throw error;
   }
 
   return data;

@@ -99,7 +99,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       return null;
     } catch (error) {
-      console.error("Failed to refresh access token", error);
+      const isUnauthorized =
+        error instanceof Error &&
+        "status" in error &&
+        error.status === 401;
+      if (!isUnauthorized) {
+        console.error("Failed to refresh access token", error);
+      }
       clearAccessToken();
       setAccessTokenState(null);
       setUser(null);
